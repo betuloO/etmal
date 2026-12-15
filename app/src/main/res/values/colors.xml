@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Accent for checked controls on light backgrounds: darker Etmal green (contrast above 3 on white) -->
+    <color name="accent">#1E8C4C</color>
+</resources>

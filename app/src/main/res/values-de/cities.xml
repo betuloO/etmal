@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <!-- Only names that differ from English. -->
+    <string name="city_cologne">Köln</string>
+    <string name="city_hanover">Hannover</string>
+    <string name="city_munich">München</string>
+    <string name="city_nuremberg">Nürnberg</string>
+    <string name="city_athens">Athen</string>
+    <string name="city_brussels">Brüssel</string>
+    <string name="city_copenhagen">Kopenhagen</string>
+    <string name="city_lisbon">Lissabon</string>
+    <string name="city_moscow">Moskau</string>
+    <string name="city_prague">Prag</string>
+    <string name="city_rome">Rom</string>
+    <string name="city_vienna">Wien</string>
+    <string name="city_warsaw">Warschau</string>
+    <string name="city_zurich">Zürich</string>
+    <string name="city_mexico_city">Mexiko-Stadt</string>
+    <string name="city_beijing">Peking</string>
+    <string name="city_cairo">Kairo</string>
+    <string name="city_cape_town">Kapstadt</string>
+    <string name="city_hong_kong">Hongkong</string>
+    <string name="city_singapore">Singapur</string>
+    <string name="city_tokyo">Tokio</string>
+</resources>

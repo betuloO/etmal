@@ -1,0 +1,8 @@
+<resources>
+    <!-- Start page: light (follows the system, see values-night for dark).
+         Own accent color: vendor themes (Samsung) may use one that is hard to see for selected radio buttons. -->
+    <style name="StartTheme" parent="@android:style/Theme.DeviceDefault.Light.NoActionBar">
+        <item name="android:colorAccent">@color/accent</item>
+        <item name="android:colorControlActivated">@color/accent</item>
+    </style>
+</resources>

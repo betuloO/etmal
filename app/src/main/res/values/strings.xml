@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Etmal</string>
+    <string name="widget_description">Analog 24-hour clock: midnight at the bottom, noon at the top. Light and dark follow the sun.</string>
+    <string name="about_text">Analog 24-hour dial: 0 at the bottom, 12 at the top, one turn per day. Light and dark follow the position of the sun at the chosen place.\n\nTapping the upper or lower half opens an app (selectable in the settings).\n\nNo internet and no location permission. Sun times are calculated on the device. Etmal collects no data.\n\nEtmal: a nautical term for a period of 24 hours.\n\nCopyright © 2026 betuloO. Free software under the GNU GPL v3 or later. Source code: github.com/betuloO/etmal</string>
+    <string name="version">Version %s</string>
+    <string name="start_battery_button">Open this app\'s battery settings</string>
+    <string name="start_battery_help">There, choose “Unrestricted” under “Battery”. Samsung: also add the app under Settings → Battery → Background usage limits → “Never sleeping apps”.</string>
+    <string name="start_no_widget">No widget placed yet. To add one, long-press the home screen, choose “Widgets” and select Etmal.</string>
+    <string name="start_status">Widgets: %1$d\nLast update before opening: %2$s\nIf this time is several minutes old, updating had stopped. All widgets have now been redrawn and updating has been rescheduled.</string>
+    <string name="never">none yet</string>
+    <string name="exact_ok">Minute tick: exact (every full minute).</string>
+    <string name="exact_missing">Minute tick: inexact, the widget can lag up to 10 minutes. For a minute-accurate display, allow “Alarms &amp; reminders”.</string>
+    <string name="exact_button">Allow “Alarms &amp; reminders”</string>
+    <string name="exact_hint">Without the permission “Alarms &amp; reminders” the widget can lag up to 10 minutes.</string>
+    <string name="allow">Allow</string>
+    <string name="label_city">Sun position: place for the light/dark transition</string>
+    <string name="city_off">Off (classic)</string>
+    <string name="city_custom">Custom coordinates</string>
+    <string name="coord_hint">48.8584, 2.2945</string>
+    <string name="coord_error">Invalid. Example: 48.8584, 2.2945</string>
+    <string name="label_display">Display</string>
+    <string name="dodge">Display avoids the hand (block in the free half)</string>
+    <string name="label_top">Display top / line 1</string>
+    <string name="label_bottom">Display bottom / line 2</string>
+    <string name="label_text">Lettering (empty = none, max. %d characters)</string>
+    <string name="label_marker">Rim marker for the exact hand position</string>
+    <string name="marker_size">Rim marker size: %s×</string>
+    <string name="label_outline" formatted="false">Outline (accent color, 100 %)</string>
+    <string name="outline_width">Outline width per side: %s</string>
+    <string name="label_accent">Accent color</string>
+    <string name="accent_help">“+” = color picker · hex entries are remembered · long press = edit or delete a custom color</string>
+    <string name="label_custom_count">Remember custom colors</string>
+    <string name="hex_error">Invalid hex code. Example: #2EC46B</string>
+    <string name="low_contrast">Weak contrast on gray/black (outline “Auto” helps)</string>
+    <string name="hand_color">Hand color: %d %% accent color (0 %% = white)</string>
+    <string name="tap_top">Tap: upper half of the widget</string>
+    <string name="tap_bottom">Tap: lower half of the widget</string>
+    <string name="about">About</string>
+    <string name="close">Close</string>
+    <string name="last_update">Last widget update: %s</string>
+    <string name="cancel">Cancel</string>
+    <string name="done">Done</string>
+    <string name="preview_desc">Widget preview</string>
+    <string name="lupe_desc">Magnifier: area around 12</string>
+    <string name="custom_color_desc">Custom color %s</string>
+    <string name="pick_color_desc">Choose a custom color</string>
+    <string name="picker_title">Custom color</string>
+    <string name="picker_apply">Apply</string>
+    <string name="picker_delete">Delete</string>
+    <string name="marker_line">Line</string>
+    <string name="marker_dot">Dot</string>
+    <string name="marker_triangle">Triangle</string>
+    <string name="off">Off</string>
+    <string name="outline_auto">Auto (on weak contrast)</string>
+    <string name="on">On</string>
+    <string name="slot_text">Lettering</string>
+    <string name="slot_time">Time (HH:MM)</string>
+    <string name="slot_date">Date</string>
+    <string name="slot_date_year">Date with year</string>
+    <string name="tap_nothing">Nothing</string>
+    <string name="tap_clock">Clock app</string>
+    <string name="tap_calendar">Calendar</string>
+    <string name="tap_app">App from list</string>
+    <string name="language">Language</string>
+    <string name="language_system">System default</string>
+    <string name="place_name_hint">Name (optional): keeps the place in the list for all widgets</string>
+    <string name="place_remove">Remove “%s” from the list</string>
+</resources>

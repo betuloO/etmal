@@ -1,0 +1,23 @@
+# Gradle / build
+.gradle/
+build/
+app/build/
+local.properties
+.kotlin/
+
+# Local tools
+.venv/
+__pycache__/
+
+# Built APKs
+mobile/
+
+# Signing: the key never belongs in the repository
+*.jks
+*.keystore
+keystore.properties
+
+# IDE
+.idea/
+.vscode/
+*.iml

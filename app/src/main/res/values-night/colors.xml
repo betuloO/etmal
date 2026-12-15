@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Accent for checked controls on dark backgrounds: the Etmal green of the dial -->
+    <color name="accent">#2EC46B</color>
+</resources>

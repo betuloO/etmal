@@ -1,0 +1,7 @@
+<resources>
+    <!-- Settings page: dark when the system is in dark mode -->
+    <style name="ConfigTheme" parent="@android:style/Theme.DeviceDefault.Dialog">
+        <item name="android:colorAccent">@color/accent</item>
+        <item name="android:colorControlActivated">@color/accent</item>
+    </style>
+</resources>

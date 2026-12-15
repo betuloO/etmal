@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Etmal</string>
+    <string name="widget_description">Analoge 24-Stunden-Uhr: 0 Uhr unten, 12 Uhr oben. Hell und Dunkel folgen dem Sonnenstand.</string>
+    <string name="about_text">Analoges 24-Stunden-Zifferblatt: 0 Uhr unten, 12 Uhr oben, ein Umlauf pro Tag. Hell und Dunkel folgen dem Sonnenstand am gewählten Ort.\n\nTippen auf die obere oder untere Hälfte öffnet eine App (in den Einstellungen wählbar).\n\nKeine Internet- und keine Standortberechtigung. Sonnenzeiten werden auf dem Gerät berechnet. Etmal sammelt keine Daten.\n\nEtmal: seemännisch für einen Zeitraum von 24 Stunden.\n\nCopyright © 2026 betuloO. Freie Software unter der GNU GPL v3 oder neuer. Quellcode: github.com/betuloO/etmal</string>
+    <string name="version">Version %s</string>
+    <string name="start_battery_button">Akku-Einstellungen dieser App öffnen</string>
+    <string name="start_battery_help">Dort unter „Akku“ die Option „Nicht eingeschränkt“ wählen. Samsung: zusätzlich unter Einstellungen → Akku → Grenzen der Hintergrundnutzung die App unter „Apps nie in Standby“ eintragen.</string>
+    <string name="start_no_widget">Noch kein Widget platziert. Zum Hinzufügen den Startbildschirm lange drücken, „Widgets“ wählen und Etmal auswählen.</string>
+    <string name="start_status">Widgets: %1$d\nLetzte Aktualisierung vor dem Öffnen: %2$s\nIst diese Zeit mehrere Minuten alt, war die Aktualisierung gestoppt. Jetzt sind alle Widgets neu gezeichnet und die Aktualisierung ist neu geplant.</string>
+    <string name="never">noch keine</string>
+    <string name="exact_ok">Minutentakt: exakt (jede volle Minute).</string>
+    <string name="exact_missing">Minutentakt: ungenau, das Widget kann bis zu 10 Minuten nachgehen. Für minutengenaue Anzeige „Wecker &amp; Erinnerungen“ erlauben.</string>
+    <string name="exact_button">„Wecker &amp; Erinnerungen“ erlauben</string>
+    <string name="exact_hint">Ohne die Erlaubnis „Wecker &amp; Erinnerungen“ kann das Widget bis zu 10 Minuten nachgehen.</string>
+    <string name="allow">Erlauben</string>
+    <string name="label_city">Sonnenstand: Ort für den Hell/Dunkel-Übergang</string>
+    <string name="city_off">Aus (klassisch)</string>
+    <string name="city_custom">Eigene Koordinaten</string>
+    <string name="coord_hint">48.8584, 2.2945</string>
+    <string name="coord_error">Ungültig, Beispiel: 48.8584, 2.2945</string>
+    <string name="label_display">Anzeige</string>
+    <string name="dodge">Anzeige weicht dem Zeiger aus (Block in der freien Hälfte)</string>
+    <string name="label_top">Anzeige oben / Zeile 1</string>
+    <string name="label_bottom">Anzeige unten / Zeile 2</string>
+    <string name="label_text">Schriftzug (leer = keiner, max. %d Zeichen)</string>
+    <string name="label_marker">Randmarkierung für den genauen Zeigerstand</string>
+    <string name="marker_size">Größe der Randmarkierung: %s×</string>
+    <string name="label_outline" formatted="false">Kontur (Akzentfarbe, 100 %)</string>
+    <string name="outline_width">Konturstärke je Seite: %s</string>
+    <string name="label_accent">Akzentfarbe</string>
+    <string name="accent_help">„+“ = Farbtafel · Hex-Eingabe wird gemerkt · lang drücken = eigene Farbe bearbeiten oder löschen</string>
+    <string name="label_custom_count">Eigene Farben merken</string>
+    <string name="hex_error">Ungültiger Hex-Code, Beispiel: #2EC46B</string>
+    <string name="low_contrast">Kontrast auf Grau/Schwarz schwach (Kontur „Auto“ hilft)</string>
+    <string name="hand_color">Zeigerfarbe: %d %% Akzentfarbe (0 %% = weiß)</string>
+    <string name="tap_top">Antippen: obere Widget-Hälfte</string>
+    <string name="tap_bottom">Antippen: untere Widget-Hälfte</string>
+    <string name="about">Über</string>
+    <string name="close">Schließen</string>
+    <string name="last_update">Letzte Aktualisierung des Widgets: %s</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="done">Fertig</string>
+    <string name="preview_desc">Vorschau des Widgets</string>
+    <string name="lupe_desc">Lupe: Bereich um die 12</string>
+    <string name="custom_color_desc">Eigene Farbe %s</string>
+    <string name="pick_color_desc">Eigene Farbe wählen</string>
+    <string name="picker_title">Eigene Farbe</string>
+    <string name="picker_apply">Übernehmen</string>
+    <string name="picker_delete">Löschen</string>
+    <string name="marker_line">Strich</string>
+    <string name="marker_dot">Punkt</string>
+    <string name="marker_triangle">Dreieck</string>
+    <string name="off">Aus</string>
+    <string name="outline_auto">Auto (bei schwachem Kontrast)</string>
+    <string name="on">An</string>
+    <string name="slot_text">Schriftzug</string>
+    <string name="slot_time">Uhrzeit (HH:MM)</string>
+    <string name="slot_date">Datum</string>
+    <string name="slot_date_year">Datum mit Jahr</string>
+    <string name="tap_nothing">Nichts</string>
+    <string name="tap_clock">Uhr-App</string>
+    <string name="tap_calendar">Kalender</string>
+    <string name="tap_app">App aus Liste wählen</string>
+    <string name="language">Sprache</string>
+    <string name="language_system">Systemsprache</string>
+    <string name="place_name_hint">Name (optional): behält den Ort in der Liste für alle Widgets</string>
+    <string name="place_remove">„%s“ aus der Liste entfernen</string>
+</resources>
