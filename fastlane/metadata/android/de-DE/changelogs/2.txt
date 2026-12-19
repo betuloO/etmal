@@ -1,0 +1,1 @@
+Neu: Weltuhr. Mit „Uhrzeit dieses Ortes anzeigen“ folgen Zeiger, Uhrzeit und Datum der Zeitzone des Ortes statt dem Handy, samt dortiger Sommerzeit. Für eigene Koordinaten wählt man eine Zeitzone. Bestehende Widgets bleiben unverändert.

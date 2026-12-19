@@ -11,7 +11,7 @@
   <img src="docs/images/dial-dark-red.png" width="240" alt="Etmal dial with a dark red accent color, outline and a tinted hand">
 </p>
 
-*Etmal* is a nautical term for a period of 24 hours.
+*Etmal* is a nautical term for the distance a ship covers in 24 hours, traditionally measured from noon to noon.
 
 ## Features
 

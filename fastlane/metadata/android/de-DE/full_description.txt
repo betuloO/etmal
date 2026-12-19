@@ -1,0 +1,22 @@
+Etmal ist ein analoges 24-Stunden-Uhr-Widget für deinen Startbildschirm. Mitternacht liegt unten, Mittag oben, und der einzige Zeiger dreht sich einmal am Tag. So erkennst du auf einen Blick, wie weit der Tag fortgeschritten ist und wie viel Zeit noch vor dir liegt.
+
+Das Zifferblatt folgt dem Tagesverlauf: tagsüber hell, nachts dunkel. Sonnenaufgang, Sonnenuntergang und nautische Dämmerung werden direkt auf deinem Gerät berechnet – für eine von rund 60 Städten oder für eigene Koordinaten. Wer es lieber klassisch mag, wählt ein Zifferblatt ohne Sonnenverlauf.
+
+Funktionen:
+• Tageslicht auf dem Zifferblatt: Die hellen und dunklen Phasen folgen dem Sonnenstand am gewählten Ort.
+• Weltuhr: Jedes Widget kann die Ortszeit seines gewählten Ortes anzeigen, einschließlich der dort geltenden Sommerzeit. Mehrere Widgets nebeneinander werden so zur persönlichen Weltuhr.
+• Individuelle Gestaltung: Akzentfarbe aus einer Palette, über den Farbwähler oder per Hex-Code. Dazu optional eine Kontur für bessere Lesbarkeit, eine Markierung der exakten Uhrzeit am Rand und ein farbiger Zeiger.
+• Eigene Textfelder: Ergänze das Zifferblatt um einen persönlichen Schriftzug, die Digitalzeit oder das Datum. Die Textfelder können dem Zeiger ausweichen.
+• Tippbereiche: Die obere und untere Hälfte des Zifferblatts öffnen auf Wunsch die Uhr-App, den Kalender oder eine andere App.
+• Live-Vorschau: Beim Einrichten zeigt eine Vorschau sofort, wie das Widget aussehen wird – dazu eine Lupe für die Details.
+• Weiteres: Widget-Größe veränderbar, Einstellungsseite hell und dunkel, Deutsch und Englisch.
+
+Datenschutz:
+Etmal benötigt keinen Internetzugriff, fragt nicht nach deinem Standort und sammelt keinerlei Daten. Alle Berechnungen laufen direkt auf deinem Gerät.
+
+Berechtigungen:
+• Alarme & Erinnerungen: damit der Zeiger zu jeder vollen Minute weiterrückt. Ohne diese Berechtigung aktualisiert Android Widgets unter Umständen nur etwa alle zehn Minuten.
+• Beim Start ausführen: damit die minütliche Aktualisierung nach einem Neustart des Geräts wieder anläuft.
+
+Zum Namen:
+Etmal ist ein Begriff aus der Seefahrt und bezeichnet die Strecke, die ein Schiff in 24 Stunden zurücklegt – traditionell gemessen von Mittag zu Mittag.

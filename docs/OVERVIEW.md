@@ -22,6 +22,7 @@ app/
    │     └─ mipmap-anydpi/, drawable/     launcher icon (vector)
    └─ test/                         unit and Robolectric tests (see section 6)
 docs/                               this overview and the README images
+fastlane/metadata/android/          store texts, icon, screenshots and per-version notes (en-US, de-DE) for app stores such as IzzyOnDroid
 licenses/                           license texts of bundled third-party code (see THIRD_PARTY_NOTICES.md)
 tools/build_apk.py                  build helper (see section 5)
 .github/workflows/ci.yml            CI: lint, tests, debug APK and test images as downloads
@@ -118,6 +119,7 @@ Without that file, `assembleRelease` produces an unsigned APK. The key is never 
 | `AppLanguageTest.kt` | language choice on Android 13+ and on Android 11 (stored and applied by the app) |
 | `ConfigActivityTest.kt` | Done saves, Cancel discards, invalid input, rotation and rebuild keep input, saved places (add, remove, cancel), time of the place and zone choice, preview, German UI; writes `settings.png` |
 | `StartActivityTest.kt` | writes the start page in light and dark mode to `start_light.png` / `start_night.png` |
+| `FastlaneMetadataTest.kt` | a store changelog exists for the current `versionCode` in every language; store text lengths |
 | `WidgetPrefsCompatTest.kt` | the stored formats of 1.0.0 and 1.1.0 (file names and keys written out) are still read |
 
 After changes to the look, check the images in `app/build/renders/` (CI offers them as the `widget-renders` download).

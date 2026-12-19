@@ -1,0 +1,22 @@
+Etmal is an analog 24-hour clock widget for your home screen. Midnight is at the bottom, noon at the top, and the single hand turns once a day, so you can see at a glance how far the day has come and how much of it is left.
+
+The dial follows the course of the day: light by day, dark by night. Sunrise, sunset and nautical twilight are calculated right on your device, for one of about 60 cities or for your own coordinates. If you prefer it classic, choose a dial without the sun.
+
+Features:
+• Daylight on the dial: the light and dark phases follow the position of the sun at the place you choose.
+• World clock: each widget can show the local time of its place, including that place's daylight saving time. Several widgets side by side make your own world clock.
+• Your style: accent color from a palette, a color picker or a hex code. Optionally an outline for better readability, a rim marker for the exact time and a tinted hand.
+• Text areas: add your own lettering, the digital time or the date. They can move out of the hand's way.
+• Tap zones: the upper and lower half of the dial can open your clock app, your calendar or any other app.
+• Live preview: while you set up the widget, a preview shows right away how it will look, with a magnifier for the details.
+• More: resizable widget, light and dark settings page, English and German.
+
+Privacy:
+Etmal needs no internet access, does not ask for your location and collects no data. All calculations run on your device.
+
+Permissions:
+• Alarms & reminders: lets the hand move at every full minute. Without it, Android may update widgets only every ten minutes or so.
+• Run at startup: restarts the minute updates after the device reboots.
+
+About the name:
+Etmal is a nautical term for the distance a ship covers in 24 hours, traditionally measured from noon to noon.

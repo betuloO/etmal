@@ -1,0 +1,1 @@
+Analog 24-hour clock widget: light by day, dark by night

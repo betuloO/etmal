@@ -1,0 +1,1 @@
+First public release: analog 24-hour clock widget with daylight on the dial, custom colors, text areas, tap zones and a live preview.
