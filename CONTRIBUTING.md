@@ -57,8 +57,9 @@ deletes its widget settings.
 ## Releasing (maintainers)
 
 1. On a branch, increase `versionCode` (by 1) and `versionName` in `app/build.gradle.kts`, and move
-   the "Unreleased" changelog entries under the new version with today's date. Merge this into
-   `main` via a pull request.
+   the "Unreleased" changelog entries under the new version with today's date. Add a short note for
+   app stores in `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt` and `de-DE/` (at most
+   500 characters; a test checks that it exists). Merge this into `main` via a pull request.
 2. On the updated `main`, build the signed release APK:
    ```
    python tools/build_apk.py --release

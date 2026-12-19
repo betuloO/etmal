@@ -1,0 +1,1 @@
+Erste öffentliche Version: analoges 24-Stunden-Uhr-Widget mit Tageslicht auf dem Zifferblatt, eigenen Farben, Textfeldern, Tippbereichen und Live-Vorschau.

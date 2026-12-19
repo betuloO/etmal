@@ -1,0 +1,1 @@
+New: world clock. With "Show the time of this place", the hand, time and date follow the time zone of the widget's place instead of the phone, including its daylight saving time. Your own coordinates get a time zone to choose. Existing widgets stay as they are.
