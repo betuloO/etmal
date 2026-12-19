@@ -19,6 +19,8 @@ import android.widget.SeekBar
 import android.widget.Spinner
 import android.widget.TextView
 import java.text.Collator
+import java.time.Instant
+import java.time.ZoneId
 import java.util.Locale
 
 /**
@@ -142,12 +144,55 @@ class ConfigActivity : Activity() {
         root.addView(customFields)
         val removePlace = Button(this)
         root.addView(removePlace)
+
+        // Time of the place (world clock): hand, time and date follow the place's time zone instead of the phone's.
+        // Saved places and custom coordinates have a chosen zone; the suggestion is the zone of the nearest city.
+        val placeTimeBox = CheckBox(this).apply {
+            text = getString(R.string.place_time)
+            isChecked = cfg.placeTime
+            buttonTintList = checkTint()
+        }
+        root.addView(placeTimeBox)
+        val zoneLabel = label(getString(R.string.label_zone))
+        root.addView(zoneLabel)
+        val now = Instant.now()
+        val zoneIds = WorldTime.choosableZones(
+            ZoneId.getAvailableZoneIds() + Cities.all.map { it.tz } + listOfNotNull(current?.tz), now
+        )
+        val zoneSpinner = Spinner(this).apply { adapter = spinnerAdapter(zoneIds.map { WorldTime.zoneLabel(it, now) }) }
+        root.addView(zoneSpinner)
+        fun selectedZone() = zoneIds.getOrNull(zoneSpinner.selectedItemPosition).orEmpty()
+        fun selectZone(id: String) = zoneIds.indexOf(id).let { if (it >= 0) zoneSpinner.setSelection(it) }
+        fun zoneOfPlace(place: City) = place.tz.takeIf { it in zoneIds } ?: Cities.nearest(place.lat, place.lon).tz
+        // A new suggestion replaces the zone only while the user has not picked another one
+        var suggestedZone = when {
+            current?.key == Cities.CUSTOM_KEY -> zoneOfPlace(current)
+            else -> ZoneId.systemDefault().id.takeIf { it in zoneIds } ?: Cities.all.first().tz
+        }
+        selectZone(suggestedZone)
+        fun suggestZone(zone: String) {
+            if (selectedZone() == suggestedZone) selectZone(zone)
+            suggestedZone = zone
+        }
+
+        fun updatePlaceTimeFields() {
+            val index = citySpinner.selectedItemPosition
+            placeTimeBox.visibility = if (index == 0) View.GONE else View.VISIBLE
+            val ownZone = index == customIndex() || placeAt(index) != null
+            val zoneVisibility = if (ownZone && placeTimeBox.isChecked) View.VISIBLE else View.GONE
+            zoneLabel.visibility = zoneVisibility
+            zoneSpinner.visibility = zoneVisibility
+        }
         fun updateCityFields() {
             val index = citySpinner.selectedItemPosition
             customFields.visibility = if (index == customIndex()) View.VISIBLE else View.GONE
             val place = placeAt(index)
             removePlace.visibility = if (place != null) View.VISIBLE else View.GONE
-            if (place != null) removePlace.text = getString(R.string.place_remove, place.label)
+            if (place != null) {
+                removePlace.text = getString(R.string.place_remove, place.label)
+                zoneOfPlace(place).let { selectZone(it); suggestedZone = it }
+            }
+            updatePlaceTimeFields()
         }
         // Removing only takes the place off the list (saved on "Done"). This widget keeps it as custom coordinates,
         // other widgets keep their coordinates too.
@@ -156,14 +201,22 @@ class ConfigActivity : Activity() {
             places.removeAll { Cities.samePlace(it, place) }
             placeList = sortedPlaces()
             fillCitySpinner()
+            val zone = selectedZone()
             fillCustom(place.copy(label = ""))   // without the name, "Done" would put it back on the list
+            selectZone(zone)                     // the coordinates stay, and so does their zone
+            suggestedZone = Cities.nearest(place.lat, place.lon).tz
             citySpinner.setSelection(customIndex())
             updateCityFields()
         }
         citySpinner.onSelected { updateCityFields(); refreshPreview() }
         updateCityFields()
-        coordEdit.onTextChanged { refreshPreview() }
+        coordEdit.onTextChanged {
+            ClockMath.parseCoordinates(coordEdit.text.toString())?.let { suggestZone(Cities.nearest(it.first, it.second).tz) }
+            refreshPreview()
+        }
         nameEdit.onTextChanged { refreshPreview() }
+        placeTimeBox.setOnCheckedChangeListener { _, _ -> updatePlaceTimeFields(); refreshPreview() }
+        zoneSpinner.onSelected { refreshPreview() }
 
         // Text areas
         root.addView(label(getString(R.string.label_display)))
@@ -306,9 +359,9 @@ class ConfigActivity : Activity() {
             return when {
                 index == 0 -> Result.success(null)
                 index == customIndex() -> ClockMath.parseCoordinates(coordEdit.text.toString())
-                    ?.let { Result.success(Cities.custom(it.first, it.second, nameEdit.text.toString())) }
+                    ?.let { Result.success(Cities.custom(it.first, it.second, nameEdit.text.toString(), selectedZone())) }
                     ?: Result.failure(IllegalArgumentException())
-                placeAt(index) != null -> Result.success(placeAt(index))
+                placeAt(index) != null -> Result.success(placeAt(index)!!.copy(tz = selectedZone()))
                 else -> Result.success(cities[index - 1 - placeList.size])
             }
         }
@@ -321,7 +374,8 @@ class ConfigActivity : Activity() {
             dodgeBox.isChecked, handBar.progress * 5, topTap.target(), bottomTap.target(),
             OutlineMode.values()[outlineSpinner.selectedItemPosition],
             outlineBar.progress + 1,
-            markerBar.progress + 5
+            markerBar.progress + 5,
+            placeTimeBox.isChecked && city != null
         )
         // Preview: invalid coordinates are shown as "Off (classic)"
         currentConfig = { configWith(selectedCity().getOrNull(), accentSection.accent) }

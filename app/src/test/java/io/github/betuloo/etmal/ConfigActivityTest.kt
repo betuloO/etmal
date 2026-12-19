@@ -8,7 +8,9 @@ import android.content.Intent
 import android.content.res.Configuration
 import android.view.View
 import android.view.ViewGroup
+import android.os.Looper
 import android.widget.Button
+import android.widget.CheckBox
 import android.widget.EditText
 import android.widget.ImageView
 import android.widget.Spinner
@@ -192,6 +194,85 @@ class ConfigActivityTest {
         start(id).apply { enterCustomPlace("Home", "48.1, 11.5"); button("Done").performClick() }
         start(id).apply { button("Remove “Home” from the list").performClick(); button("Cancel").performClick() }
         assertEquals(listOf("Home"), WidgetPrefs.places(ctx).map { it.label })
+    }
+
+    private fun ActivityController<ConfigActivity>.placeTimeBox() =
+        all(root(), CheckBox::class.java).first { it.text == "Show the time of this place" }
+    private fun ActivityController<ConfigActivity>.zoneSpinner() =
+        all(root(), Spinner::class.java).first { it.adapter.count > 200 }
+    private fun ActivityController<ConfigActivity>.selectedZoneLabel() = zoneSpinner().selectedItem as String
+    private fun ActivityController<ConfigActivity>.selectZone(id: String) {
+        val a = zoneSpinner().adapter
+        zoneSpinner().setSelection((0 until a.count).first { (a.getItem(it) as String).endsWith("· " + id.replace('_', ' ')) })
+    }
+    private fun idle() = shadowOf(Looper.getMainLooper()).idle()
+
+    @Test fun placeTimeIsOfferedOnlyWithAPlace() {
+        val c = start(newWidget())
+        c.citySpinner().setSelection(0)   // Off
+        idle()
+        assertEquals(View.GONE, c.placeTimeBox().visibility)
+        c.citySpinner().setSelection(c.cityIndex("Chicago"))
+        idle()
+        assertEquals(View.VISIBLE, c.placeTimeBox().visibility)
+        assertFalse("off by default", c.placeTimeBox().isChecked)
+        c.placeTimeBox().isChecked = true
+        assertEquals("a city brings its own zone", View.GONE, c.zoneSpinner().visibility)
+    }
+
+    @Test fun worldClockForACityIsSaved() {
+        val id = newWidget()
+        val c = start(id)
+        c.citySpinner().setSelection(c.cityIndex("Chicago"))
+        idle()
+        c.placeTimeBox().isChecked = true
+        c.button("Done").performClick()
+        val cfg = WidgetPrefs.load(ctx, id)
+        assertEquals("chicago", cfg.city?.key)
+        assertTrue(cfg.placeTime)
+        assertTrue("opening again shows it checked", start(id).placeTimeBox().isChecked)
+    }
+
+    @Test fun customCoordinatesSuggestTheZoneOfTheNearestCity() {
+        val id = newWidget()
+        val c = start(id)
+        c.enterCustomPlace("Lake", "41.9, -87.7")
+        idle()
+        c.placeTimeBox().isChecked = true
+        assertEquals(View.VISIBLE, c.zoneSpinner().visibility)
+        assertTrue(c.selectedZoneLabel(), c.selectedZoneLabel().endsWith("· America/Chicago"))
+        c.button("Done").performClick()
+        assertEquals("America/Chicago", WidgetPrefs.load(ctx, id).city?.tz)
+        assertEquals(listOf("America/Chicago"), WidgetPrefs.places(ctx).map { it.tz })
+    }
+
+    @Test fun aChosenZoneIsKeptWhenTheCoordinatesChange() {
+        val id = newWidget()
+        val c = start(id)
+        c.enterCustomPlace("Somewhere", "41.9, -87.7")
+        idle()
+        c.placeTimeBox().isChecked = true
+        c.selectZone("Atlantic/Reykjavik")
+        all(c.root(), EditText::class.java)[0].setText("35.0, 139.0")   // near Tokyo
+        idle()
+        assertTrue(c.selectedZoneLabel(), c.selectedZoneLabel().endsWith("· Atlantic/Reykjavik"))
+        c.button("Done").performClick()
+        assertEquals("Atlantic/Reykjavik", WidgetPrefs.load(ctx, id).city?.tz)
+        // a saved place brings its zone along
+        val other = start(newWidget())
+        other.citySpinner().setSelection(other.cityIndex("Somewhere"))
+        idle()
+        other.placeTimeBox().isChecked = true
+        assertTrue(other.selectedZoneLabel(), other.selectedZoneLabel().endsWith("· Atlantic/Reykjavik"))
+    }
+
+    @Test fun suggestionFollowsTheCoordinatesUntilAZoneIsChosen() {
+        val c = start(newWidget())
+        c.enterCustomPlace("", "41.9, -87.7")
+        idle()
+        all(c.root(), EditText::class.java)[0].setText("35.0, 139.0")
+        idle()
+        assertTrue(c.selectedZoneLabel(), c.selectedZoneLabel().endsWith("· Asia/Tokyo"))
     }
 
     @Test fun languageChoiceIsOnThePage() {

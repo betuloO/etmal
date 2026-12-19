@@ -33,7 +33,8 @@ tools/build_apk.py                  build helper (see section 5)
 |---|---|
 | `ClockMath.kt` | Pure calculations: hand angle (0:00 at the bottom, 15° per hour), numerals per size, dodge half, color mixing, HSV, WCAG contrast, hex colors, coordinate parsing, custom color queue, time and date formatting. No Android dependencies |
 | `SunMath.kt` | Sunrise, sunset and nautical twilight (−12°) after the NOAA formulas, offline, accurate to 1–2 minutes up to about 72° latitude; polar day and night; brightness curve from 0 (black) to 1 (gray) |
-| `Cities.kt` | Built-in places with coordinates and IANA time zone. `forZone()` picks the default city for new widgets from the device's time zone (one `primary` city per zone); unknown zone = classic dial |
+| `Cities.kt` | Built-in places with coordinates and IANA time zone. `forZone()` picks the default city for new widgets from the device's time zone (one `primary` city per zone); unknown zone = classic dial. `nearest()` finds the closest city (its zone is the suggestion for custom coordinates) |
+| `WorldTime.kt` | Which clock a widget shows: the phone's zone, or the place's zone with "Show the time of this place". Wall clock time (minute, date, offset at noon for the sun times), the zones offered for custom coordinates and their labels. No Android dependencies |
 | `DialColors.kt` | Fixed dial colors, default accent (green) and the palette of 10 accent colors |
 | `ClockRenderer.kt` | Draws the dial into a bitmap: day/night ring (a `SweepGradient` with one color stop per degree), ticks, numerals, texts, rim marker, outline, hand. `detail` draws only a part of the dial (used for the magnifier) |
 | `ClockWidgetProvider.kt` | Widget lifecycle, the minute alarm, tap zones |
@@ -43,17 +44,18 @@ tools/build_apk.py                  build helper (see section 5)
 | `TapZoneSection.kt` | Tap zone part of the settings page (action and app per half); list of launchable apps |
 | `ColorPickerDialog.kt` | Color picker for custom accent colors |
 | `StartActivity.kt` | Page behind the launcher icon: version, last update, status of the exact alarm permission, link to the battery settings. Opening it redraws all widgets |
-| `WidgetPrefs.kt` | Settings per widget in `SharedPreferences`, only on the device; custom colors and saved places are shared by all widgets. Also the draft that keeps unsaved input when Android rebuilds the settings page |
+| `WidgetPrefs.kt` | Settings per widget in `SharedPreferences`, only on the device; custom colors and saved places are shared by all widgets. Also the draft that keeps unsaved input when Android rebuilds the settings page. Since 1.1.0: `ptime_<id>` (time of the place), `tz_<id>` (zone of custom coordinates), saved places as `lat,lon,name` plus a tab and the zone |
 | `AppLanguage.kt` | Language chosen on the start page. Android 13+: handed to the system's per-app language (`LocaleManager`); older versions: stored by the app and applied with `wrap()` to activities and widget rendering |
 | `Ui.kt` | Small view helpers: tint for radio buttons and check boxes (set on the views, because some vendor dark themes ignore the theme accent), dropdown adapter, listener shortcuts |
 | `AppInfo.kt` | Name and version (the version comes from `versionName` in `app/build.gradle.kts`) |
 
-Flow of one update: alarm → `ClockWidgetProvider` → `WidgetPrefs` → `SunMath` (light/dark) and `ClockMath` (hand) → `ClockRenderer` (bitmap) → `RemoteViews`.
+Flow of one update: alarm → `ClockWidgetProvider` → `WidgetPrefs` → `WorldTime` (which zone, wall clock time) → `SunMath` (light/dark) and `ClockMath` (hand) → `ClockRenderer` (bitmap) → `RemoteViews`.
 
 ## 3. Behavior worth knowing
 
 - **Minute tick.** One alarm per minute that reschedules itself on every tick (schedule first, then draw, so a drawing error never breaks the chain). With the "Alarms & reminders" permission (`SCHEDULE_EXACT_ALARM`) the alarm is exact (`setExact`, type `RTC`, which does not wake the device). Without it the app falls back to `setWindow`, which Android 12+ stretches to at least 10 minutes. As a safety net, `updatePeriodMillis` (30 minutes) triggers `onUpdate`. Reboot, time and time zone changes, app updates and granting the permission also redraw.
-- **Light and dark.** In the morning the ring goes from black (start of nautical twilight) to gray (sunrise), in the evening the other way round. If the sun never reaches −12°, its lowest position is the edge. Polar day: all gray; polar night: all black. Sun times are computed in the device's wall clock time, including daylight saving time.
+- **Light and dark.** In the morning the ring goes from black (start of nautical twilight) to gray (sunrise), in the evening the other way round. If the sun never reaches −12°, its lowest position is the edge. Polar day: all gray; polar night: all black. Sun times are computed in the wall clock time of the zone the widget shows (the phone's, or the place's), including daylight saving time.
+- **World clock.** With "Show the time of this place" everything on the dial uses the place's zone: hand, digital time, date and day/night, so Chicago at 03:00 Berlin time shows 20:00 on the day before. Zones, not fixed offsets, are stored, so each place switches to and from daylight saving time on its own dates (the device's time zone data). Built-in cities bring their zone; custom coordinates and saved places store a chosen one (suggestion: the nearest city's zone, replaced while the user has not picked another). An unknown or missing zone falls back to the phone's time. The minute tick needs no change: all zones change at full minutes.
 - **Tap zones.** "Clock app" and "Calendar" start the app that handles the clock or calendar intents, like the launcher would. Asking for a specific page (`SHOW_ALARMS`) is avoided: Samsung's clock refuses it without the `SET_ALARM` permission. The launcher applies updates to the existing layout, so a tap zone set to "Nothing" must be cleared explicitly (`setOnClickPendingIntent(id, null)`).
 - **Size.** The dial size comes from the widget's maximum dimensions; a smaller real widget only scales the image down. Bitmaps are capped at 720 px because widget images travel through the binder.
 - **Contrast.** One threshold (`ClockMath.LOW_CONTRAST` = 3.0) drives both the warning on the settings page and the automatic outline. All palette colors are above it.
@@ -110,12 +112,13 @@ Without that file, `assembleRelease` produces an unsigned APK. The key is never 
 | `ClockMathTest.kt` | hand angle, numerals, colors (hex, HSV, contrast), coordinate input (including N/S/E/W), size, time and date formats |
 | `SunMathTest.kt` | sun times (Berlin, Munich, New York, Reykjavik, Sydney, Tromsø), polar day/night, brightness valid worldwide |
 | `CitiesTest.kt` | unique keys, valid time zones, longitude plausible for the zone, one primary city per zone |
-| `RenderTest.kt` | hand direction, day/night ring, magnifier; writes an image gallery to `app/build/renders/` (`sheet_*.png` for an overview) |
-| `WidgetBehaviorTest.kt` | exact and fallback alarm, tap zones (including clearing), defaults per time zone, cleanup, palette contrast |
+| `WorldTimeTest.kt` | phone or place zone, fallback, Chicago/Berlin/Sydney daylight saving dates, Tokyo, Kolkata (+5:30), zone list and labels, nearest city |
+| `RenderTest.kt` | hand direction, day/night ring, magnifier, place time in `renderNow`; writes an image gallery to `app/build/renders/` (`sheet_*.png` for an overview) |
+| `WidgetBehaviorTest.kt` | exact and fallback alarm, tap zones (including clearing), defaults per time zone, world clock and place zones stored, cleanup, palette contrast |
 | `AppLanguageTest.kt` | language choice on Android 13+ and on Android 11 (stored and applied by the app) |
-| `ConfigActivityTest.kt` | Done saves, Cancel discards, invalid input, rotation and rebuild keep input, saved places (add, remove, cancel), preview, German UI; writes `settings.png` |
+| `ConfigActivityTest.kt` | Done saves, Cancel discards, invalid input, rotation and rebuild keep input, saved places (add, remove, cancel), time of the place and zone choice, preview, German UI; writes `settings.png` |
 | `StartActivityTest.kt` | writes the start page in light and dark mode to `start_light.png` / `start_night.png` |
-| `WidgetPrefsCompatTest.kt` | the stored format of 1.0.0 (file names and keys written out) is still read |
+| `WidgetPrefsCompatTest.kt` | the stored formats of 1.0.0 and 1.1.0 (file names and keys written out) are still read |
 
 After changes to the look, check the images in `app/build/renders/` (CI offers them as the `widget-renders` download).
 

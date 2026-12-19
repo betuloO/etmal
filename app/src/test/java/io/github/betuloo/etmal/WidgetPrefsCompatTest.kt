@@ -52,6 +52,7 @@ class WidgetPrefsCompatTest {
         assertEquals(15, cfg.markerSize)
         assertEquals(TapTarget(TapAction.APP, "com.example.notes"), cfg.tapTop)
         assertEquals(TapTarget(TapAction.CALENDAR, ""), cfg.tapBottom)
+        assertEquals(false, cfg.placeTime)   // 1.1.0: widgets from 1.0.0 keep showing the phone's time
     }
 
     @Test fun customCoordinatesFrom100AreRead() {
@@ -67,6 +68,8 @@ class WidgetPrefsCompatTest {
         assertEquals(48.8584, city.lat, 1e-9)
         assertEquals(2.2945, city.lon, 1e-9)
         assertEquals("Tower", city.label)
+        assertEquals("", city.tz)
+        assertEquals(false, WidgetPrefs.load(ctx, 8).placeTime)
     }
 
     @Test fun sharedSettingsFrom100AreRead() {
@@ -79,6 +82,26 @@ class WidgetPrefsCompatTest {
         assertEquals(2, WidgetPrefs.customCount(ctx))
         assertEquals(listOf(0xFF445566.toInt(), 0xFF778899.toInt()), WidgetPrefs.customColors(ctx))
         assertEquals(listOf("Tower, Paris", "Home"), WidgetPrefs.places(ctx).map { it.label })
+        assertEquals(listOf("", ""), WidgetPrefs.places(ctx).map { it.tz })
+    }
+
+    /** Written by 1.1.0 and later: world clock switch, zone of custom coordinates, zone of saved places. */
+    @Test fun worldClockSettingsFrom110AreRead() {
+        file("widget_prefs").edit()
+            .putString("city_9", "custom")
+            .putString("lat_9", "64.15")
+            .putString("lon_9", "-21.94")
+            .putString("cityname_9", "Reykjavík")
+            .putString("tz_9", "Atlantic/Reykjavik")
+            .putBoolean("ptime_9", true)
+            .putString("places", "64.15,-21.94,Reykjavík, Iceland\tAtlantic/Reykjavik\n52.52,13.405,Home")
+            .commit()
+
+        val cfg = WidgetPrefs.load(ctx, 9)
+        assertEquals(true, cfg.placeTime)
+        assertEquals("Atlantic/Reykjavik", cfg.city!!.tz)
+        assertEquals(listOf("Reykjavík, Iceland", "Home"), WidgetPrefs.places(ctx).map { it.label })
+        assertEquals(listOf("Atlantic/Reykjavik", ""), WidgetPrefs.places(ctx).map { it.tz })
     }
 
     @Config(sdk = [30])   // before Android 13 the app stores the language itself

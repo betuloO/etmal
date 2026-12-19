@@ -42,6 +42,7 @@ data class TapTarget(val action: TapAction, val pkg: String = "")
  * handMix: share of the accent color in the hand, in percent (0 = white). tapTop/tapBottom: tap zone targets.
  * outline: outline around accent elements (not the hand); outlineW: outline width per side in tenths (1 to 6).
  * markerSize: rim marker size in tenths (5 to 20, 10 = default).
+ * placeTime: hand, time and date follow the time zone of the place instead of the phone (only with a place).
  */
 data class WidgetConfig(
     val city: City?,
@@ -56,7 +57,8 @@ data class WidgetConfig(
     val tapBottom: TapTarget,
     val outline: OutlineMode = OutlineMode.AUTO,
     val outlineW: Int = 3,
-    val markerSize: Int = 10
+    val markerSize: Int = 10,
+    val placeTime: Boolean = false
 )
 
 /** Stores the settings per widget, only locally on the device. */
@@ -116,16 +118,22 @@ object WidgetPrefs {
         prefs(context).edit().putString("places", encodePlaces(places)).apply()
     }
 
-    /** One place per line: "lat,lon,name" (the name comes last, so it may contain commas). */
-    fun encodePlaces(places: List<City>): String =
-        places.joinToString("\n") { "${it.lat},${it.lon},${it.label.replace('\n', ' ')}" }
+    /**
+     * One place per line: "lat,lon,name", followed by a tab and the time zone if the place has one (since 1.1.0).
+     * The name comes after the coordinates, so it may contain commas.
+     */
+    fun encodePlaces(places: List<City>): String = places.joinToString("\n") {
+        "${it.lat},${it.lon},${it.label.replace('\n', ' ').replace('\t', ' ')}" + if (it.tz.isEmpty()) "" else "\t${it.tz}"
+    }
 
     fun decodePlaces(text: String): List<City> = text.lines().mapNotNull { line ->
         val parts = line.split(",", limit = 3)
         val lat = parts.getOrNull(0)?.toDoubleOrNull()
         val lon = parts.getOrNull(1)?.toDoubleOrNull()
-        val name = parts.getOrNull(2)?.trim().orEmpty()
-        if (lat == null || lon == null || name.isEmpty()) null else Cities.custom(lat, lon, name)
+        val rest = parts.getOrNull(2).orEmpty().split("\t", limit = 2)
+        val name = rest[0].trim()
+        val tz = rest.getOrNull(1)?.trim().orEmpty()
+        if (lat == null || lon == null || name.isEmpty()) null else Cities.custom(lat, lon, name, tz)
     }
 
     private inline fun <reified T : Enum<T>> enumPref(p: SharedPreferences, key: String, default: T): T =
@@ -145,7 +153,9 @@ object WidgetPrefs {
         if (key == Cities.CUSTOM_KEY) {
             val lat = p.getString("lat_$id", null)?.toDoubleOrNull()
             val lon = p.getString("lon_$id", null)?.toDoubleOrNull()
-            return if (lat != null && lon != null) Cities.custom(lat, lon, p.getString("cityname_$id", "") ?: "") else null
+            return if (lat != null && lon != null) {
+                Cities.custom(lat, lon, p.getString("cityname_$id", "") ?: "", p.getString("tz_$id", "") ?: "")
+            } else null
         }
         return Cities.byKey(key)
     }
@@ -165,7 +175,8 @@ object WidgetPrefs {
             tapBottom = tap(p, "tapb", id),
             outline = enumPref(p, "outline_$id", OutlineMode.AUTO),
             outlineW = p.getInt("outlinew_$id", 3).coerceIn(1, 6),
-            markerSize = p.getInt("msize_$id", 10).coerceIn(5, 20)
+            markerSize = p.getInt("msize_$id", 10).coerceIn(5, 20),
+            placeTime = p.getBoolean("ptime_$id", false)   // missing before 1.1.0: the phone's time
         )
     }
 
@@ -177,6 +188,7 @@ object WidgetPrefs {
             e.putString("lat_$id", city.lat.toString())
             e.putString("lon_$id", city.lon.toString())
             e.putString("cityname_$id", city.label)
+            e.putString("tz_$id", city.tz)
         }
         e.putString("text_$id", cfg.text.take(MAX_TEXT))
         e.putInt("accent_$id", cfg.accent)
@@ -188,6 +200,7 @@ object WidgetPrefs {
         e.putString("outline_$id", cfg.outline.name)
         e.putInt("outlinew_$id", cfg.outlineW)
         e.putInt("msize_$id", cfg.markerSize)
+        e.putBoolean("ptime_$id", cfg.placeTime && city != null)
         e.putString("tapt_a_$id", cfg.tapTop.action.name)
         e.putString("tapt_p_$id", cfg.tapTop.pkg)
         e.putString("tapb_a_$id", cfg.tapBottom.action.name)
@@ -197,8 +210,8 @@ object WidgetPrefs {
 
     fun delete(context: Context, id: Int) {
         val e = prefs(context).edit()
-        listOf("city", "lat", "lon", "cityname", "text", "accent", "marker", "top", "bottom", "dodge", "hand", "outline", "outlinew", "msize",
-            "tapt_a", "tapt_p", "tapb_a", "tapb_p").forEach { e.remove("${it}_$id") }
+        listOf("city", "lat", "lon", "cityname", "tz", "text", "accent", "marker", "top", "bottom", "dodge", "hand", "outline",
+            "outlinew", "msize", "ptime", "tapt_a", "tapt_p", "tapb_a", "tapb_p").forEach { e.remove("${it}_$id") }
         e.apply()
     }
 }

@@ -13,6 +13,7 @@ import java.time.LocalDate
 import kotlin.math.cos
 import kotlin.math.sin
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -77,6 +78,10 @@ class RenderTest {
         render("22_blue_palette", base.copy(accent = DialColors.PALETTE[7]))
         render("23_white", base.copy(accent = Color.WHITE))
         render("24_black", base.copy(accent = Color.BLACK))
+        // the same moment (03:00 in Berlin) with the phone's time and with the time of the place (Chicago, 20:00 the day before)
+        val chicago = base.copy(city = Cities.byKey("chicago"), top = SlotContent.TIME, bottom = SlotContent.DATE, dodge = true)
+        render("25_chicago_phone_time", chicago, minute = 3 * 60, date = LocalDate.of(2026, 12, 19), offset = 60)
+        render("26_chicago_place_time", chicago.copy(placeTime = true), minute = 20 * 60, date = LocalDate.of(2026, 12, 18), offset = -360)
         sheets()
     }
 
@@ -99,6 +104,16 @@ class RenderTest {
             }
             File(out, "sheet_${si + 1}.png").outputStream().use { sheet.compress(Bitmap.CompressFormat.PNG, 100, it) }
         }
+    }
+
+    @Test fun renderNowShowsThePlaceTime() {
+        val now = java.time.Instant.parse("2026-12-19T02:00:00Z")   // 20:00 on 18 December in Chicago
+        val city = Cities.byKey("chicago")!!
+        val cfg = base.copy(city = city, top = SlotContent.TIME, bottom = SlotContent.DATE, placeTime = true)
+        val evening = LocalDate.of(2026, 12, 18)
+        val expected = ClockRenderer.render(ctx, 600, 300f, 20 * 60, evening, SunMath.sunTimes(city.lat, city.lon, evening, -360), cfg)
+        assertTrue(ClockWidgetProvider.renderNow(ctx, 600, 300f, cfg, now = now).sameAs(expected))
+        assertFalse(ClockWidgetProvider.renderNow(ctx, 600, 300f, cfg.copy(placeTime = false), now = now).sameAs(expected))
     }
 
     @Test fun handPointsToTheTime() {
