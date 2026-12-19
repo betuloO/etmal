@@ -42,7 +42,7 @@
     <string name="cancel">Abbrechen</string>
     <string name="done">Fertig</string>
     <string name="preview_desc">Vorschau des Widgets</string>
-    <string name="lupe_desc">Lupe: Bereich um die 12</string>
+    <string name="magnifier_desc">Lupe: Bereich um die 12</string>
     <string name="custom_color_desc">Eigene Farbe %s</string>
     <string name="pick_color_desc">Eigene Farbe wählen</string>
     <string name="picker_title">Eigene Farbe</string>

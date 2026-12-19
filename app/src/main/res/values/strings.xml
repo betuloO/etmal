@@ -42,7 +42,7 @@
     <string name="cancel">Cancel</string>
     <string name="done">Done</string>
     <string name="preview_desc">Widget preview</string>
-    <string name="lupe_desc">Magnifier: area around 12</string>
+    <string name="magnifier_desc">Magnifier: area around 12</string>
     <string name="custom_color_desc">Custom color %s</string>
     <string name="pick_color_desc">Choose a custom color</string>
     <string name="picker_title">Custom color</string>
