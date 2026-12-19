@@ -2,7 +2,7 @@
 <resources>
     <string name="app_name">Etmal</string>
     <string name="widget_description">Analog 24-hour clock: midnight at the bottom, noon at the top. Light and dark follow the sun.</string>
-    <string name="about_text">Analog 24-hour dial: 0 at the bottom, 12 at the top, one turn per day. Light and dark follow the position of the sun at the chosen place.\n\nTapping the upper or lower half opens an app (selectable in the settings).\n\nNo internet and no location permission. Sun times are calculated on the device. Etmal collects no data.\n\nEtmal: a nautical term for a period of 24 hours.\n\nCopyright © 2026 betuloO. Free software under the GNU GPL v3 or later. Source code: github.com/betuloO/etmal</string>
+    <string name="about_text">Analog 24-hour dial: 0 at the bottom, 12 at the top, one turn per day. Light and dark follow the position of the sun at the chosen place.\n\nTapping the upper or lower half opens an app (selectable in the settings).\n\nNo internet and no location permission. Sun times are calculated on the device. Etmal collects no data.\n\nEtmal: a nautical term for a period of 24 hours.\n\nCopyright © 2026 betuloO. Free software under the GNU GPL v3 or later, without any warranty. Source code: github.com/betuloO/etmal\n\nIncludes the Kotlin standard library (Apache License 2.0).</string>
     <string name="version">Version %s</string>
     <string name="start_battery_button">Open this app\'s battery settings</string>
     <string name="start_battery_help">There, choose “Unrestricted” under “Battery”. Samsung: also add the app under Settings → Battery → Background usage limits → “Never sleeping apps”.</string>
