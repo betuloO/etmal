@@ -2,7 +2,7 @@
 <resources>
     <string name="app_name">Etmal</string>
     <string name="widget_description">Analoge 24-Stunden-Uhr: 0 Uhr unten, 12 Uhr oben. Hell und Dunkel folgen dem Sonnenstand.</string>
-    <string name="about_text">Analoges 24-Stunden-Zifferblatt: 0 Uhr unten, 12 Uhr oben, ein Umlauf pro Tag. Hell und Dunkel folgen dem Sonnenstand am gewählten Ort.\n\nTippen auf die obere oder untere Hälfte öffnet eine App (in den Einstellungen wählbar).\n\nKeine Internet- und keine Standortberechtigung. Sonnenzeiten werden auf dem Gerät berechnet. Etmal sammelt keine Daten.\n\nEtmal: seemännisch für einen Zeitraum von 24 Stunden.\n\nCopyright © 2026 betuloO. Freie Software unter der GNU GPL v3 oder neuer. Quellcode: github.com/betuloO/etmal</string>
+    <string name="about_text">Analoges 24-Stunden-Zifferblatt: 0 Uhr unten, 12 Uhr oben, ein Umlauf pro Tag. Hell und Dunkel folgen dem Sonnenstand am gewählten Ort.\n\nTippen auf die obere oder untere Hälfte öffnet eine App (in den Einstellungen wählbar).\n\nKeine Internet- und keine Standortberechtigung. Sonnenzeiten werden auf dem Gerät berechnet. Etmal sammelt keine Daten.\n\nEtmal: seemännisch für einen Zeitraum von 24 Stunden.\n\nCopyright © 2026 betuloO. Freie Software unter der GNU GPL v3 oder neuer, ohne jede Gewährleistung. Quellcode: github.com/betuloO/etmal\n\nEnthält die Kotlin-Standardbibliothek (Apache License 2.0).</string>
     <string name="version">Version %s</string>
     <string name="start_battery_button">Akku-Einstellungen dieser App öffnen</string>
     <string name="start_battery_help">Dort unter „Akku“ die Option „Nicht eingeschränkt“ wählen. Samsung: zusätzlich unter Einstellungen → Akku → Grenzen der Hintergrundnutzung die App unter „Apps nie in Standby“ eintragen.</string>
