@@ -64,7 +64,7 @@ class RenderTest {
         render("09_dodge_1430", base.copy(top = SlotContent.TIME, dodge = true))
         render("10_dodge_0300", base.copy(top = SlotContent.TIME, dodge = true), minute = 180)
         render("11_dark_blue_auto_outline", base.copy(accent = 0xFF1A237E.toInt()))
-        render("12_yellow_outline_on_06", base.copy(accent = 0xFFF2C94C.toInt(), outline = OutlineMode.ON, outlineW = 6))
+        render("12_dark_red_outline_on_hand_50", base.copy(accent = 0xFF7A0C14.toInt(), outline = OutlineMode.ON, outlineW = 4, handMix = 50))
         render("13_dot_2x", base.copy(marker = MarkerStyle.DOT, markerSize = 20))
         render("14_triangle_2x_outline", base.copy(marker = MarkerStyle.TRIANGLE, markerSize = 20, outline = OutlineMode.ON))
         render("15_hand_100", base.copy(handMix = 100))

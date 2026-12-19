@@ -8,7 +8,7 @@
 <p>
   <img src="docs/images/dial-winter.png" width="240" alt="Etmal dial in winter at 14:30: light upper half for daytime, dark lower half for night">
   <img src="docs/images/dial-time-date.png" width="240" alt="Etmal dial with digital time and date">
-  <img src="docs/images/dial-yellow.png" width="240" alt="Etmal dial with a yellow accent color and outline">
+  <img src="docs/images/dial-dark-red.png" width="240" alt="Etmal dial with a dark red accent color, outline and a tinted hand">
 </p>
 
 *Etmal* is a nautical term for a period of 24 hours.
@@ -51,7 +51,7 @@ Requires Android 8.0 or newer.
 
 <img src="docs/images/settings.png" width="300" align="right" alt="Settings page with preview and magnifier">
 
-- **Sun position:** off (classic dial), a city, or your own coordinates such as `48.8584, 2.2945`. Give them a name and the place stays in the list for all widgets (and can be removed again). New widgets start with a city in your time zone, if the list has one.
+- **Sun position:** off (classic dial), a city, or your own coordinates such as `48.8584, 2.2945`. Give them a name and the place stays in the list for all widgets (and can be removed again). New widgets start with a city in your time zone, if the list has one. The place only sets day and night on the dial: the hand, time and date always follow your phone's clock, so a widget set to Chicago shows when it is light in Chicago in your local time.
 - **Display top / bottom:** off, lettering (up to 8 characters), time or date. Option: the display avoids the hand.
 - **Rim marker:** line, dot, triangle or off, in sizes from 0.5× to 2×.
 - **Outline:** auto (only on weak contrast), on or off, with adjustable width.
