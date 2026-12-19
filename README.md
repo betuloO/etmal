@@ -1,8 +1,9 @@
 # Etmal
 
-**An analog 24-hour clock widget for Android.** Midnight at the bottom, noon at the top, one turn of the hand per day. The dial is light by day and dark by night, following the real position of the sun at a place you choose.
+[![CI](https://github.com/betuloO/etmal/actions/workflows/ci.yml/badge.svg)](https://github.com/betuloO/etmal/actions/workflows/ci.yml)
+[![License: GPL v3](https://img.shields.io/badge/license-GPLv3-blue.svg)](LICENSE)
 
-*Deutsch: [README.de.md](README.de.md)*
+**An analog 24-hour clock widget for Android.** Midnight at the bottom, noon at the top, one turn of the hand per day. The dial is light by day and dark by night, following the real position of the sun at a place you choose.
 
 <p>
   <img src="docs/images/dial-winter.png" width="240" alt="Etmal dial in winter at 14:30: light upper half for daytime, dark lower half for night">
@@ -29,11 +30,13 @@ Etmal collects no data. It has no internet access and does not ask for your loca
 
 ## Install
 
-1. Download `etmal-<version>.apk` from [Releases](https://github.com/betuloO/etmal/releases) on your phone and open it. Android will ask you to allow installing apps from your browser or file manager.
+Requires Android 8.0 or newer.
+
+1. On your phone, open the [latest release](https://github.com/betuloO/etmal/releases/latest) and download `etmal-<version>.apk` (for example `etmal-1.0.0.apk`) under **Assets**. Open the downloaded file. Android asks you once to allow installing apps from your browser or file manager.
 2. Long-press the home screen, choose **Widgets** and drag **Etmal** onto the home screen. Choose your settings and tap **Done**.
 3. Open the **Etmal** app once and allow **Alarms & reminders**. Without this permission Android may update the widget only every 10 minutes or so.
 
-Requires Android 8.0 or newer.
+**Updating:** install the newer APK over the old one. Your settings are kept.
 
 **Battery savers:** some phones stop apps in the background, which freezes the widget. If that happens, set Etmal's battery usage to "Unrestricted" (the Etmal app has a button for this). On Samsung phones, also add Etmal to "Never sleeping apps".
 
@@ -58,18 +61,110 @@ Requires Android 8.0 or newer.
 
 <br clear="right">
 
-## Build from source
+## Building from source (for developers)
 
-You need JDK 17 and the Android SDK (platform 34).
+Etmal is a plain Kotlin Android app without libraries beyond the Android framework. You build it with the Gradle wrapper that is part of the repository; Android Studio is optional.
+
+### 1. Prerequisites
+
+| What | Version | Check |
+|---|---|---|
+| JDK | 17 (e.g. [Eclipse Temurin](https://adoptium.net/temurin/releases/?version=17)) | `java -version` shows `17.x` |
+| Android SDK | platform `android-34`, build tools `34.0.0` | the folder `platforms/android-34` exists in the SDK folder |
+| Git | any | `git --version` |
+| Python (optional) | 3.8 or newer, only for `tools/build_apk.py` | `python --version` (Windows: `py --version`) |
+
+**Getting the Android SDK:** the easiest way is [Android Studio](https://developer.android.com/studio): it installs the SDK (on Windows to `%LOCALAPPDATA%\Android\Sdk`) and its SDK Manager adds *Android 14.0 (API 34)*. Without Android Studio, download the *command line tools only* from the same page, unpack them to `<sdk>/cmdline-tools/latest/` and run (`sdkmanager` is in `<sdk>/cmdline-tools/latest/bin/`):
+
+```sh
+sdkmanager "platforms;android-34" "build-tools;34.0.0" "platform-tools"
+sdkmanager --licenses
+```
+
+### 2. Get the code
+
+```sh
+git clone https://github.com/betuloO/etmal.git
+cd etmal
+```
+
+### 3. Tell Gradle where the SDK is
+
+Either set the environment variable `ANDROID_HOME` to the SDK folder, or create a file `local.properties` in the project folder (it is git-ignored):
+
+```properties
+# Windows: colons and backslashes must be escaped
+sdk.dir=C\:\\Users\\you\\AppData\\Local\\Android\\Sdk
+# macOS / Linux
+# sdk.dir=/home/you/Android/Sdk
+```
+
+Android Studio creates this file for you when you open the project.
+
+### 4. Build and test
+
+Windows (PowerShell):
+
+```powershell
+.\gradlew.bat testDebugUnitTest assembleDebug
+```
+
+macOS / Linux:
 
 ```sh
 ./gradlew testDebugUnitTest assembleDebug
 ```
 
-The APK ends up in `app/build/outputs/apk/debug/`. See [docs/OVERVIEW.md](docs/OVERVIEW.md) for the code structure, signing, tests and the helper script `tools/build_apk.py`.
+The first run downloads Gradle and the build dependencies and takes a few minutes. The APK ends up in `app/build/outputs/apk/debug/app-debug.apk`.
+
+### 5. Run it
+
+Connect a phone with USB debugging enabled (or start an emulator from Android Studio) and run `.\gradlew.bat installDebug` (Windows) or `./gradlew installDebug`. Then add the widget as described under [Install](#install).
+
+### Commands
+
+On Windows write `.\gradlew.bat` instead of `./gradlew`.
+
+| Task | Command |
+|---|---|
+| Run the tests (unit and Robolectric) | `./gradlew testDebugUnitTest` |
+| Lint (Android Lint) | `./gradlew lintDebug` |
+| Build a debug APK | `./gradlew assembleDebug` |
+| Install the debug APK on a connected phone or emulator | `./gradlew installDebug` |
+| Everything CI runs | `./gradlew lintDebug testDebugUnitTest assembleDebug` |
+| Tests + debug APK, copied to `dist/` | `python tools/build_apk.py` |
+| Signed release APK `dist/etmal-<version>.apk` | `python tools/build_apk.py --release` |
+
+Reports: tests in `app/build/reports/tests/`, lint in `app/build/reports/lint-results-debug.html`, images of the render tests in `app/build/renders/`.
+
+### Common pitfalls
+
+- **`SDK location not found`:** step 3 is missing, or `sdk.dir` in `local.properties` is not escaped (`C\:\\...`).
+- **`Android Gradle plugin requires Java 17`** or `Unsupported class file major version`: Gradle uses another JDK. Check `java -version` and set `JAVA_HOME` to the JDK 17 folder, then open a new terminal.
+- **`gradlew` is not recognized (PowerShell):** PowerShell does not run programs from the current folder by name. Write `.\gradlew.bat`.
+- **`Failed to install the following Android SDK packages ... licences have not been accepted`:** run `sdkmanager --licenses` and accept them.
+- **`python` opens the Microsoft Store (Windows):** use the Python launcher `py tools/build_apk.py`, or turn off the `python.exe` app execution alias in the Windows settings.
+- **`INSTALL_FAILED_UPDATE_INCOMPATIBLE` / "App not installed":** a debug build is signed with a different key than the release from GitHub, so it cannot replace it. Uninstall Etmal first (this deletes its widget settings) or test on an emulator.
+- **Release build is unsigned:** `assembleRelease` signs only when the signing file exists, see [docs/OVERVIEW.md](docs/OVERVIEW.md#signing).
+
+### Project structure
+
+```
+app/src/main/java/io/github/betuloo/etmal/   app code (Kotlin)
+app/src/main/res/                            layouts, texts (values/ = English, values-de/ = German), icons
+app/src/test/                                unit and Robolectric tests
+docs/                                        developer overview and README images
+licenses/                                    license texts of bundled third-party code
+tools/build_apk.py                           build helper (debug or signed release APK into dist/)
+.github/workflows/ci.yml                     CI: lint, tests, debug APK as download
+```
+
+[docs/OVERVIEW.md](docs/OVERVIEW.md) explains every source file, the update flow, the non-obvious behavior, signing and the tests. Want to help? See [CONTRIBUTING.md](CONTRIBUTING.md). Changes per version: [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 
 Copyright © 2026 betuloO
 
 Etmal is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version. See [LICENSE](LICENSE).
+
+The app includes the Kotlin standard library (Apache License 2.0), see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

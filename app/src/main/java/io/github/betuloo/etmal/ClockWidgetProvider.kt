@@ -82,18 +82,18 @@ class ClockWidgetProvider : AppWidgetProvider() {
 
         /**
          * Draws the widget with settings cfg at the current time (also used for the preview on the settings page).
-         * lupe = true: only the magnified area around 12 at the sample time (preview magnifier, see ClockRenderer.LUPE_AREA).
+         * magnifier = true: only the magnified area around 12 at the sample time (preview magnifier, see ClockRenderer.MAGNIFIER_AREA).
          */
         fun renderNow(
-            context: Context, sizePx: Int, sizeDp: Float, cfg: WidgetConfig, lupe: Boolean = false
+            context: Context, sizePx: Int, sizeDp: Float, cfg: WidgetConfig, magnifier: Boolean = false
         ): android.graphics.Bitmap {
             // local system time incl. time zone and DST; the magnifier always shows the sample time
-            val minute = if (lupe) ClockRenderer.LUPE_MINUTE else ClockMath.minuteOfDay(LocalTime.now())
+            val minute = if (magnifier) ClockRenderer.MAGNIFIER_MINUTE else ClockMath.minuteOfDay(LocalTime.now())
             val today = LocalDate.now()
             // time zone offset at noon of the day (DST included): sun times in wall clock time
             val offset = ZoneId.systemDefault().rules.getOffset(today.atTime(12, 0)).totalSeconds / 60
             val sun = cfg.city?.let { SunMath.sunTimes(it.lat, it.lon, today, offset) }
-            val detail = if (lupe) ClockRenderer.LUPE_AREA else null
+            val detail = if (magnifier) ClockRenderer.MAGNIFIER_AREA else null
             return ClockRenderer.render(context, sizePx, sizeDp, minute, today, sun, cfg, detail)
         }
 

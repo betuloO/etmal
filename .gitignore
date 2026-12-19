@@ -1,23 +1,33 @@
 # Gradle / build
 .gradle/
 build/
-app/build/
 local.properties
 .kotlin/
+.cxx/
+captures/
 
-# Local tools
-.venv/
-__pycache__/
-
-# Built APKs
+# Built apps (tools/build_apk.py puts them into dist/)
+dist/
 mobile/
+*.apk
+*.aab
 
 # Signing: the key never belongs in the repository
 *.jks
 *.keystore
 keystore.properties
 
-# IDE
+# Local tools
+.venv/
+__pycache__/
+
+# IDE and OS
 .idea/
 .vscode/
 *.iml
+.DS_Store
+Thumbs.db
+
+# Local notes for AI coding assistants
+CLAUDE.md
+.claude/

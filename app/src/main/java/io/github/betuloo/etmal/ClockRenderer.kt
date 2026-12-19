@@ -48,10 +48,10 @@ object ClockRenderer {
     /**
      * Magnifier of the settings preview (about 4×): fixed area around 12 (drawing space). It shows the main numeral
      * and main tick in the accent color with outline, the ticks, the rim marker and the hand tip, drawn at the
-     * sample time LUPE_MINUTE (marker just right of the main tick). It does not follow the real time.
+     * sample time MAGNIFIER_MINUTE (marker just right of the main tick). It does not follow the real time.
      */
-    val LUPE_AREA = RectF(-25f, -105f, 25f, -55f)
-    const val LUPE_MINUTE = 12 * 60 + 20
+    val MAGNIFIER_AREA = RectF(-25f, -105f, 25f, -55f)
+    const val MAGNIFIER_MINUTE = 12 * 60 + 20
 
     /** Blend between black (v = 0) and gray (v = 1). */
     private fun mix(v: Double): Int {

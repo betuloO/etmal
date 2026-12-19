@@ -128,7 +128,7 @@ class RenderTest {
 
     /** Counts pixels close to color col in magnifier image b, in the area around (x, y) in drawing space. */
     private fun countNear(b: Bitmap, x: Float, y: Float, half: Float, col: Int): Int {
-        val a = ClockRenderer.LUPE_AREA
+        val a = ClockRenderer.MAGNIFIER_AREA
         var n = 0
         val x0 = ((x - half - a.left) / a.width() * b.width).toInt().coerceIn(0, b.width - 1)
         val x1 = ((x + half - a.left) / a.width() * b.width).toInt().coerceIn(0, b.width - 1)
@@ -142,19 +142,19 @@ class RenderTest {
         return n
     }
 
-    private fun lupe(cfg: WidgetConfig, sizeDp: Float, name: String): Bitmap {
+    private fun magnifier(cfg: WidgetConfig, sizeDp: Float, name: String): Bitmap {
         val sun = cfg.city?.let { SunMath.sunTimes(it.lat, it.lon, winter, 60) }
-        val b = ClockRenderer.render(ctx, 400, sizeDp, ClockRenderer.LUPE_MINUTE, winter, sun, cfg, ClockRenderer.LUPE_AREA)
+        val b = ClockRenderer.render(ctx, 400, sizeDp, ClockRenderer.MAGNIFIER_MINUTE, winter, sun, cfg, ClockRenderer.MAGNIFIER_AREA)
         File(out, "$name.png").outputStream().use { b.compress(Bitmap.CompressFormat.PNG, 100, it) }
         return b
     }
 
-    @Test fun lupeShowsTwelveInAccentWithOutlineAndMarker() {
+    @Test fun magnifierShowsTwelveInAccentWithOutlineAndMarker() {
         val blue = 0xFF1A237E.toInt()
         // small widget (110 dp, only 0/6/12/18) and large widget: 12 is always in the magnifier
         for (size in listOf(110f, 300f)) {
-            val on = lupe(base.copy(accent = blue, outline = OutlineMode.ON, outlineW = 6), size, "lupe_outline_on_${size.toInt()}")
-            val off = lupe(base.copy(accent = blue, outline = OutlineMode.OFF), size, "lupe_outline_off_${size.toInt()}")
+            val on = magnifier(base.copy(accent = blue, outline = OutlineMode.ON, outlineW = 6), size, "magnifier_outline_on_${size.toInt()}")
+            val off = magnifier(base.copy(accent = blue, outline = OutlineMode.OFF), size, "magnifier_outline_off_${size.toInt()}")
             // numeral 12 (radius 75) in accent color
             assertTrue("12 in accent color ($size dp)", countNear(on, 0f, -75f, 8f, blue) > 50)
             // outline: light pixels (hand color) around 12 only with outline
@@ -164,7 +164,7 @@ class RenderTest {
             assertTrue("main tick opaque ($size dp)", countNear(on, 0f, -92.5f, 0.8f, blue) > 20)
         }
         // rim marker (line at radius 92, sample time 12:20 = 5° right) in accent color
-        val b = lupe(base, 300f, "lupe_standard")
+        val b = magnifier(base, 300f, "magnifier_standard")
         val mx = (92 * sin(Math.toRadians(5.0))).toFloat()
         val my = (-92 * cos(Math.toRadians(5.0))).toFloat()
         assertTrue("marker visible", countNear(b, mx, my, 1.5f, DialColors.DEFAULT_ACCENT) > 20)

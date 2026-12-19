@@ -1,19 +1,21 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Builds the Etmal APK and puts it into the folder mobile/ of the project.
+"""Builds the Etmal APK and puts it into the folder dist/ of the project.
 
 Usage (from anywhere inside the project):
-    python tools/build_apk.py                 run the tests, build a debug APK, open mobile/
-    python tools/build_apk.py --release       run the tests, build a signed release APK
+    python tools/build_apk.py                 run the tests, build a debug APK, open dist/
+    python tools/build_apk.py --release       run the tests, build the signed release APK
+                                              dist/etmal-<version>.apk (the file for GitHub releases)
     python tools/build_apk.py --skip-tests    without tests (faster)
     python tools/build_apk.py --install       also install on a phone connected via USB (adb)
-    python tools/build_apk.py --no-open       do not open the folder mobile/
+    python tools/build_apk.py --no-open       do not open the folder dist/
 
 Requirements: JDK 17 and the Android SDK (ANDROID_HOME, or sdk.dir in local.properties).
 A release build also needs the signing key, see "Signing" in docs/OVERVIEW.md.
 Uses only the Python standard library.
 """
 import argparse
+import hashlib
 import os
 import re
 import shutil
@@ -43,7 +45,7 @@ ROOT = find_root()
 if ROOT is None:
     fail("settings.gradle.kts not found. Run the script inside the project folder.")
 
-DIST = ROOT / "mobile"
+DIST = ROOT / "dist"
 SIGNING = Path(os.environ.get("ETMAL_SIGNING", Path.home() / ".etmal-signing" / "keystore.properties"))
 
 
@@ -87,7 +89,7 @@ def main():
     parser.add_argument("--release", action="store_true", help="signed release APK instead of debug")
     parser.add_argument("--skip-tests", action="store_true", help="skip the unit tests")
     parser.add_argument("--install", action="store_true", help="install the APK via adb")
-    parser.add_argument("--no-open", action="store_true", help="do not open the folder mobile/")
+    parser.add_argument("--no-open", action="store_true", help="do not open the folder dist/")
     args = parser.parse_args()
 
     print(f"Project folder: {ROOT}")
@@ -110,7 +112,8 @@ def main():
     if args.release:
         target = DIST / f"etmal-{version_name()}.apk"
         shutil.copy2(src, target)
-        print(f"\nDONE. Release APK:\n  {target}")
+        sha256 = hashlib.sha256(target.read_bytes()).hexdigest()
+        print(f"\nDONE. Release APK:\n  {target}\nSHA-256 (for the release notes):\n  {sha256}")
     else:
         stamp = datetime.now().strftime("%Y%m%d-%H%M")
         target = DIST / "etmal-debug-latest.apk"

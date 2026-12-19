@@ -204,7 +204,7 @@ class ConfigActivityTest {
         val c = start(newWidget())
         val preview = all(c.root(), ImageView::class.java).first { it.contentDescription == "Widget preview" }
         assertNotNull(preview.drawable)
-        val lupe = all(c.root(), ImageView::class.java).first { it.contentDescription == "Magnifier: area around 12" }
-        assertNotNull(lupe.drawable)
+        val magnifier = all(c.root(), ImageView::class.java).first { it.contentDescription == "Magnifier: area around 12" }
+        assertNotNull(magnifier.drawable)
     }
 }

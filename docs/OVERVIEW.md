@@ -22,7 +22,9 @@ app/
    │     └─ mipmap-anydpi/, drawable/     launcher icon (vector)
    └─ test/                         unit and Robolectric tests (see section 6)
 docs/                               this overview and the README images
+licenses/                           license texts of bundled third-party code (see THIRD_PARTY_NOTICES.md)
 tools/build_apk.py                  build helper (see section 5)
+.github/workflows/ci.yml            CI: lint, tests, debug APK and test images as downloads
 ```
 
 ## 2. Code
@@ -35,12 +37,15 @@ tools/build_apk.py                  build helper (see section 5)
 | `DialColors.kt` | Fixed dial colors, default accent (green) and the palette of 10 accent colors |
 | `ClockRenderer.kt` | Draws the dial into a bitmap: day/night ring (a `SweepGradient` with one color stop per degree), ticks, numerals, texts, rim marker, outline, hand. `detail` draws only a part of the dial (used for the magnifier) |
 | `ClockWidgetProvider.kt` | Widget lifecycle, the minute alarm, tap zones |
-| `ConfigActivity.kt` | Settings page shown when a widget is placed (or reconfigured): live preview with magnifier, all options, Cancel/Done |
+| `ConfigActivity.kt` | Settings page shown when a widget is placed (or reconfigured): builds the page with all options, Cancel/Done, keeps unsaved input across rebuilds |
+| `PreviewPanel.kt` | Live preview at the top of the settings page: whole dial and the round magnifier |
+| `AccentSection.kt` | Accent color part of the settings page: palette and custom color tiles, hex field, contrast warning |
+| `TapZoneSection.kt` | Tap zone part of the settings page (action and app per half); list of launchable apps |
 | `ColorPickerDialog.kt` | Color picker for custom accent colors |
 | `StartActivity.kt` | Page behind the launcher icon: version, last update, status of the exact alarm permission, link to the battery settings. Opening it redraws all widgets |
 | `WidgetPrefs.kt` | Settings per widget in `SharedPreferences`, only on the device; custom colors and saved places are shared by all widgets. Also the draft that keeps unsaved input when Android rebuilds the settings page |
 | `AppLanguage.kt` | Language chosen on the start page. Android 13+: handed to the system's per-app language (`LocaleManager`); older versions: stored by the app and applied with `wrap()` to activities and widget rendering |
-| `Ui.kt` | Tint for radio buttons and check boxes (set on the views, because some vendor dark themes ignore the theme accent) |
+| `Ui.kt` | Small view helpers: tint for radio buttons and check boxes (set on the views, because some vendor dark themes ignore the theme accent), dropdown adapter, listener shortcuts |
 | `AppInfo.kt` | Name and version (the version comes from `versionName` in `app/build.gradle.kts`) |
 
 Flow of one update: alarm → `ClockWidgetProvider` → `WidgetPrefs` → `SunMath` (light/dark) and `ClockMath` (hand) → `ClockRenderer` (bitmap) → `RemoteViews`.
@@ -73,13 +78,13 @@ Translations: add a folder `res/values-xx/` with `strings.xml` (and `cities.xml`
 
 ## 5. Building
 
-Requirements: JDK 17 and the Android SDK (platform 34). Point Gradle to the SDK with `ANDROID_HOME` or `sdk.dir` in `local.properties`.
+Requirements: JDK 17 and the Android SDK (platform 34). Point Gradle to the SDK with `ANDROID_HOME` or `sdk.dir` in `local.properties`. Step-by-step setup and common pitfalls: [README](../README.md#building-from-source-for-developers).
 
 ```sh
 ./gradlew testDebugUnitTest assembleDebug        # tests + debug APK
 ./gradlew lintDebug                              # lint
-python tools/build_apk.py                        # the same, copies the APK to mobile/
-python tools/build_apk.py --release              # signed release APK as mobile/etmal-<version>.apk
+python tools/build_apk.py                        # the same, copies the APK to dist/
+python tools/build_apk.py --release              # signed release APK as dist/etmal-<version>.apk (+ SHA-256)
 python tools/build_apk.py --install              # also install via adb
 ```
 
@@ -110,5 +115,8 @@ Without that file, `assembleRelease` produces an unsigned APK. The key is never 
 | `AppLanguageTest.kt` | language choice on Android 13+ and on Android 11 (stored and applied by the app) |
 | `ConfigActivityTest.kt` | Done saves, Cancel discards, invalid input, rotation and rebuild keep input, saved places (add, remove, cancel), preview, German UI; writes `settings.png` |
 | `StartActivityTest.kt` | writes the start page in light and dark mode to `start_light.png` / `start_night.png` |
+| `WidgetPrefsCompatTest.kt` | the stored format of 1.0.0 (file names and keys written out) is still read |
 
-After changes to the look, check the images in `app/build/renders/`.
+After changes to the look, check the images in `app/build/renders/` (CI offers them as the `widget-renders` download).
+
+The tests run in Robolectric's simulated Android on the computer; they never touch a phone or its data.
