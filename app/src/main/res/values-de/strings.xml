@@ -18,6 +18,8 @@
     <string name="city_off">Aus (klassisch)</string>
     <string name="city_custom">Eigene Koordinaten</string>
     <string name="coord_hint">48.8584, 2.2945</string>
+    <string name="place_time">Uhrzeit dieses Ortes anzeigen</string>
+    <string name="label_zone">Zeitzone dieses Ortes</string>
     <string name="coord_error">Ungültig, Beispiel: 48.8584, 2.2945</string>
     <string name="label_display">Anzeige</string>
     <string name="dodge">Anzeige weicht dem Zeiger aus (Block in der freien Hälfte)</string>

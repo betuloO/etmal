@@ -13,8 +13,7 @@ import android.os.Build
 import android.os.Bundle
 import android.provider.AlarmClock
 import android.widget.RemoteViews
-import java.time.LocalDate
-import java.time.LocalTime
+import java.time.Instant
 import java.time.ZoneId
 
 class ClockWidgetProvider : AppWidgetProvider() {
@@ -81,20 +80,20 @@ class ClockWidgetProvider : AppWidgetProvider() {
         }
 
         /**
-         * Draws the widget with settings cfg at the current time (also used for the preview on the settings page).
+         * Draws the widget with settings cfg at the time now (also used for the preview on the settings page).
          * magnifier = true: only the magnified area around 12 at the sample time (preview magnifier, see ClockRenderer.MAGNIFIER_AREA).
          */
         fun renderNow(
-            context: Context, sizePx: Int, sizeDp: Float, cfg: WidgetConfig, magnifier: Boolean = false
+            context: Context, sizePx: Int, sizeDp: Float, cfg: WidgetConfig, magnifier: Boolean = false,
+            now: Instant = Instant.now()
         ): android.graphics.Bitmap {
-            // local system time incl. time zone and DST; the magnifier always shows the sample time
-            val minute = if (magnifier) ClockRenderer.MAGNIFIER_MINUTE else ClockMath.minuteOfDay(LocalTime.now())
-            val today = LocalDate.now()
-            // time zone offset at noon of the day (DST included): sun times in wall clock time
-            val offset = ZoneId.systemDefault().rules.getOffset(today.atTime(12, 0)).totalSeconds / 60
-            val sun = cfg.city?.let { SunMath.sunTimes(it.lat, it.lon, today, offset) }
+            // the phone's time, or the place's time zone with "Show the time of this place" (each with its own DST rules)
+            val clock = WorldTime.wallClock(now, WorldTime.zoneFor(cfg.city, cfg.placeTime, ZoneId.systemDefault()))
+            // the magnifier always shows the sample time
+            val minute = if (magnifier) ClockRenderer.MAGNIFIER_MINUTE else clock.minuteOfDay
+            val sun = cfg.city?.let { SunMath.sunTimes(it.lat, it.lon, clock.date, clock.noonOffsetMinutes) }
             val detail = if (magnifier) ClockRenderer.MAGNIFIER_AREA else null
-            return ClockRenderer.render(context, sizePx, sizeDp, minute, today, sun, cfg, detail)
+            return ClockRenderer.render(context, sizePx, sizeDp, minute, clock.date, sun, cfg, detail)
         }
 
         fun update(appContext: Context, mgr: AppWidgetManager, id: Int) {

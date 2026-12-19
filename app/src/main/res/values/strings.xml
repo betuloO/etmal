@@ -18,6 +18,8 @@
     <string name="city_off">Off (classic)</string>
     <string name="city_custom">Custom coordinates</string>
     <string name="coord_hint">48.8584, 2.2945</string>
+    <string name="place_time">Show the time of this place</string>
+    <string name="label_zone">Time zone of this place</string>
     <string name="coord_error">Invalid. Example: 48.8584, 2.2945</string>
     <string name="label_display">Display</string>
     <string name="dodge">Display avoids the hand (block in the free half)</string>

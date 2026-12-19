@@ -17,6 +17,7 @@
 
 - **24-hour dial:** a single hand that turns once a day, which makes it easy to see how much of the day is left.
 - **Daylight on the dial:** sunrise, sunset and twilight for one of about 60 cities or your own coordinates. The calculation runs on the device. A classic dial without the sun is available too.
+- **World clock:** a widget can show the time of its place instead of the phone's time, with that place's daylight saving time.
 - **Your style:** accent color (palette, color picker or hex code), outline for weak contrasts, rim marker for the exact time, hand color.
 - **Text areas:** your own lettering, the digital time or the date. They can move out of the hand's way.
 - **Tap zones:** tapping the upper or lower half opens your clock app, calendar or any other app.
@@ -51,7 +52,8 @@ Requires Android 8.0 or newer.
 
 <img src="docs/images/settings.png" width="300" align="right" alt="Settings page with preview and magnifier">
 
-- **Sun position:** off (classic dial), a city, or your own coordinates such as `48.8584, 2.2945`. Give them a name and the place stays in the list for all widgets (and can be removed again). New widgets start with a city in your time zone, if the list has one. The place only sets day and night on the dial: the hand, time and date always follow your phone's clock, so a widget set to Chicago shows when it is light in Chicago in your local time.
+- **Sun position:** off (classic dial), a city, or your own coordinates such as `48.8584, 2.2945`. Give them a name and the place stays in the list for all widgets (and can be removed again). New widgets start with a city in your time zone, if the list has one.
+- **Time of the place:** by default the place only sets day and night, and the hand, time and date follow your phone's clock: a widget set to Chicago shows when it is light in Chicago in your local time. Tick **Show the time of this place** and the whole widget shows Chicago's time instead, including its own daylight saving time, which makes a stack of widgets a world clock. Your own coordinates get a time zone to choose; the zone of the nearest city is suggested.
 - **Display top / bottom:** off, lettering (up to 8 characters), time or date. Option: the display avoids the hand.
 - **Rim marker:** line, dot, triangle or off, in sizes from 0.5× to 2×.
 - **Outline:** auto (only on weak contrast), on or off, with adjustable width.

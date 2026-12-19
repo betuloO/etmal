@@ -178,9 +178,32 @@ class WidgetBehaviorTest {
         assertEquals(18.4, c.lon, 1e-9)
     }
 
+    @Test fun worldClockIsStored() {
+        val id = newWidget()
+        val base = WidgetPrefs.load(ctx, id)
+        assertFalse("new widgets show the phone's time", base.placeTime)
+        WidgetPrefs.save(ctx, id, base.copy(city = Cities.custom(-33.9, 18.4, "Cape", "Africa/Johannesburg"), placeTime = true))
+        val cfg = WidgetPrefs.load(ctx, id)
+        assertTrue(cfg.placeTime)
+        assertEquals("Africa/Johannesburg", cfg.city!!.tz)
+        WidgetPrefs.save(ctx, id, cfg.copy(city = null))
+        assertFalse("without a place there is no place time", WidgetPrefs.load(ctx, id).placeTime)
+    }
+
+    @Test fun placesKeepTheirZone() {
+        val places = listOf(
+            Cities.custom(64.15, -21.94, "Reykjavík, Iceland", "Atlantic/Reykjavik"),
+            Cities.custom(52.52, 13.405, "Home"),
+            Cities.custom(1.0, 2.0, "Tab\there", "Europe/Paris")
+        )
+        val back = WidgetPrefs.decodePlaces(WidgetPrefs.encodePlaces(places))
+        assertEquals(listOf("Reykjavík, Iceland", "Home", "Tab here"), back.map { it.label })
+        assertEquals(listOf("Atlantic/Reykjavik", "", "Europe/Paris"), back.map { it.tz })
+    }
+
     @Test fun deletingWidgetRemovesPrefs() {
         val id = newWidget()
-        WidgetPrefs.save(ctx, id, WidgetPrefs.load(ctx, id))
+        WidgetPrefs.save(ctx, id, WidgetPrefs.load(ctx, id).copy(city = Cities.custom(1.0, 2.0, "x", "Europe/Paris"), placeTime = true))
         ClockWidgetProvider().onDeleted(ctx, intArrayOf(id))
         val keys = ctx.getSharedPreferences("widget_prefs", 0).all.keys.filter { it.endsWith("_$id") }
         assertEquals(emptyList<String>(), keys)

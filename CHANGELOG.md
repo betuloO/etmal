@@ -6,6 +6,15 @@ All notable changes to Etmal are listed here. The format follows
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-19
+
+### Added
+
+- World clock: the new option "Show the time of this place" makes the hand, the digital time and the date
+  follow the time zone of the widget's place instead of the phone, including that place's daylight saving
+  time. Your own coordinates and saved places get a time zone to choose; the zone of the nearest city is
+  suggested. The option is off by default, so existing widgets look the same after the update.
+
 ## [1.0.0] - 2026-12-19
 
 First public release.
@@ -21,5 +30,6 @@ First public release.
 - Minute-accurate updates with the "Alarms & reminders" permission; keeps running after a reboot.
 - English and German, switchable in the app.
 
-[Unreleased]: https://github.com/betuloO/etmal/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/betuloO/etmal/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/betuloO/etmal/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/betuloO/etmal/releases/tag/v1.0.0

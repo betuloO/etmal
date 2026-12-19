@@ -3,8 +3,8 @@ package io.github.betuloo.etmal
 
 /**
  * A place for the sun position: key (stored in the settings), display name (string resource),
- * latitude/longitude in degrees (east positive) and IANA time zone.
- * primary: the city chosen by default when the device is in this time zone.
+ * latitude/longitude in degrees (east positive) and IANA time zone (for custom places the zone chosen by the user,
+ * or empty). primary: the city chosen by default when the device is in this time zone.
  */
 data class City(
     val key: String,
@@ -92,8 +92,20 @@ object Cities {
     /** Default for new widgets: the main city of the device's time zone, or null (classic dial) if none matches. */
     fun forZone(zoneId: String): City? = all.firstOrNull { it.tz == zoneId && it.primary }
 
-    fun custom(lat: Double, lon: Double, label: String = "") =
-        City(CUSTOM_KEY, 0, lat, lon, "", primary = false, label = label.trim())
+    fun custom(lat: Double, lon: Double, label: String = "", tz: String = "") =
+        City(CUSTOM_KEY, 0, lat, lon, tz, primary = false, label = label.trim())
+
+    /** Built-in city closest to the coordinates (great-circle distance); its zone is the suggestion for custom places. */
+    fun nearest(lat: Double, lon: Double): City = all.minBy { centralAngle(lat, lon, it.lat, it.lon) }
+
+    /** Angle between two points on a sphere in radians (haversine formula). */
+    private fun centralAngle(lat1: Double, lon1: Double, lat2: Double, lon2: Double): Double {
+        val p1 = Math.toRadians(lat1)
+        val p2 = Math.toRadians(lat2)
+        val a = Math.pow(Math.sin((p2 - p1) / 2), 2.0) +
+            Math.cos(p1) * Math.cos(p2) * Math.pow(Math.sin(Math.toRadians(lon2 - lon1) / 2), 2.0)
+        return 2 * Math.asin(Math.sqrt(a.coerceIn(0.0, 1.0)))
+    }
 
     /** Same place: same name and (within rounding) the same coordinates. */
     fun samePlace(a: City, b: City): Boolean =
